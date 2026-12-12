@@ -24,6 +24,30 @@
           "value": "对每种分组大小，有限自动机都能算出每个分组和相对线性趋势的精确整数差值。"
         }
       },
+      "review": {
+        "boundary_cases": "The first round uses the first block of positive integers and the smallest permitted size is two. Zero entries are auxiliary and the output equation is restricted to positive indices.",
+        "correspondence": {
+          "conclusion": "One deterministic finite automaton with integer outputs, using the block size as its base, gives every signed discrepancy from the linear term whose slope is one more than the square of the block size.",
+          "correspondence": "Changing a positive round number to its predecessor yields the Lean block indices. Complementarity and strict increase enforce the greedy construction, and the automaton reads the same standard digits.",
+          "definitions": "The group sum sequence and the increasing sequence of unused summands are complementary. The groups consist of successive entries of the missing number sequence.",
+          "hypotheses": "The block size is any integer of at least two and sequence indices are positive. The Lean target extends the functions to zero with auxiliary zeros.",
+          "reviewer": "site-review-nvmVDB3FgBk024ebLG2LkimLveBeDQO25JygoySE1Ik",
+          "scope": "The scope is the independently posed unweighted conjecture of Bosma and coauthors. It covers every block size with a unit coefficient at every position.",
+          "source_statement": "Conjecture Thirteen at the end of Section Four in the 2025 journal article asserts automaticity of the signed discrepancy for the anti-nacci sequence at every block size."
+        },
+        "dependencies": "The target imports Mathlib for finite sums, digits and deterministic automata. The pinned Trureturing declaration supplies the later solution by specializing the positive coefficients to one.",
+        "domains": "The size and positive indices are natural in Lean. The source entries are positive and the discrepancy is an integer, allowing negative values.",
+        "evidence": {
+          "audit_sha256": "77b8d3f5a038af0ba0335375ce31b6eac78f9d37d73b08124dc92fb2ba90413c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0c502f6b5bfc91c165121e7288e281fed150cef5a2855f5012eed3b0bf7287e8"
+        },
+        "nonvacuity": "There are always sufficiently many unused positive integers to form the next block. The partition and block equations specify a unique pair, and the automaton must satisfy the output equation on every positive index.",
+        "preparer": "site-publication-d74dd6a338717fd1264d521c2270d7a05007ae11",
+        "reviewer": "site-review-nvmVDB3FgBk024ebLG2LkimLveBeDQO25JygoySE1Ik",
+        "source_sha256": "c0f67de944ae0d72c73fe2b95018720c5e902237277107a43ecc7bf1914f9fa3",
+        "target_digest": "616bb6826967b625fa44127e7dcfb0eb72cafffce1d5b81c510aae382553b976"
+      },
       "source": {
         "authors": [
           "Wieb Bosma",
@@ -39,7 +63,7 @@
         "revision": "d74dd6a338717fd1264d521c2270d7a05007ae11",
         "sha256": "c0f67de944ae0d72c73fe2b95018720c5e902237277107a43ecc7bf1914f9fa3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "616bb6826967b625fa44127e7dcfb0eb72cafffce1d5b81c510aae382553b976"
     }
   }
