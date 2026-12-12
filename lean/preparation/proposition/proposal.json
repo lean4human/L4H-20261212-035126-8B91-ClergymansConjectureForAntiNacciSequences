@@ -1,0 +1,110 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $k\\ge 2$, construct the anti-nacci sequence by the following procedure on the positive integers.",
+      "id": "block-size",
+      "lean_fragment": "∀ (k : ℕ) (hk : 1 < k),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In round $n$, choose the $k$ smallest positive integers still unused, in increasing order. Mark the chosen integers and their sum as used, and let $X_n$ be that sum. If $Y=(Y_j)_{j\\ge 1}$ lists the chosen integers in order, then $X$ and $Y$ are complementary increasing sequences, and\n$$\nX_n=\\sum_{j=1}^{k}Y_{k(n-1)+j}\\qquad(n\\ge 1).\n$$",
+      "id": "greedy-block-recurrence",
+      "lean_fragment": "(∀ n : ℕ, X (n + 1) = ∑ j : Fin k, Y (k * n + j.val + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The ranges of $X$ and $Y$ partition the positive integers.",
+      "id": "complementary-positive-ranges",
+      "lean_fragment": "      X 0 = 0 ∧\n      Y 0 = 0 ∧\n      StrictMono X ∧\n      StrictMono Y ∧\n      (∀ x : ℕ, 0 < x →\n        ((∃ n : ℕ, 0 < n ∧ X n = x) ↔ ¬ ∃ m : ℕ, 0 < m ∧ Y m = x))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The block-sum recurrence with these increasing complementary sequences specifies the same pair as the greedy construction. The Lean target records this unique pair and uses auxiliary values $X_0=Y_0=0$.",
+      "id": "existence-and-uniqueness",
+      "lean_fragment": "    ∃ X Y : ℕ → ℕ, source X Y ∧\n      (∀ U V : ℕ → ℕ, source U V → U = X ∧ V = Y) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A sequence is $k$-automatic if a deterministic finite automaton with integer outputs reads the standard base-$k$ digits of each positive index $n$, most significant digit first, and returns its term.",
+      "id": "digit-automaton",
+      "lean_fragment": "      ∃ Q : Type, ∃ _ : Fintype Q, ∃ machine : DFA (Fin k) Q, ∃ output : Q → ℤ,\n        ∀ n : ℕ, 0 < n →\n          output (machine.eval ((Nat.digits k n).reverse.map fun d =>\n            ⟨d % k, Nat.mod_lt d (lt_trans Nat.zero_lt_one hk)⟩))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Clergyman’s Conjecture asserts that the integer sequence\n$$\n\\bigl(X_n-(k^2+1)n\\bigr)_{n\\ge 1}\n$$\nis $k$-automatic for every such $k$.",
+      "id": "integer-discrepancy",
+      "lean_fragment": "            (X n : ℤ) - ((k * k + 1 : ℕ) : ℤ) * (n : ℤ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d74dd6a338717fd1264d521c2270d7a05007ae11",
+  "reading": {
+    "en": {
+      "contribution": "The target specifies the unique complementary pair of increasing sequences and requires an integer output automaton in the base given by the block size. It keeps the positive indices and the full, signed discrepancy.",
+      "credit": "Wieb Bosma, René Bruin, Robbert Fokkink, Jonathan Grube, Anniek Reuijl, and Thian Tromp posed the conjecture. Clark Kimberling and Peter J. C. Moses described the least excluded value construction in the Fibonacci case, and Thomas Zaslavsky gave formulas for that case. Robbert Fokkink and Gandhar Joshi proved the unweighted family. Trureturing formalized the positive coefficient generalization.",
+      "motivation": "The block sums have a linear trend. The conjecture asks whether a finite automaton can recover the exact signed difference from that trend at every positive index for each block size.",
+      "statement": "For every integer $k\\ge 2$, construct the anti-nacci sequence by the following procedure on the positive integers. In round $n$, choose the $k$ smallest positive integers still unused, in increasing order. Mark the chosen integers and their sum as used, and let $X_n$ be that sum. If $Y=(Y_j)_{j\\ge 1}$ lists the chosen integers in order, then $X$ and $Y$ are complementary increasing sequences, and\n$$\nX_n=\\sum_{j=1}^{k}Y_{k(n-1)+j}\\qquad(n\\ge 1).\n$$\nThe Clergyman’s Conjecture asserts that the integer sequence\n$$\n\\bigl(X_n-(k^2+1)n\\bigr)_{n\\ge 1}\n$$\nis $k$-automatic for every such $k$.",
+      "title": "The Clergyman’s Conjecture for anti-nacci sequences"
+    },
+    "zh": {
+      "contribution": "形式化陈述刻画唯一的一对递增互补序列，并要求一台带整数输出的自动机，以分组大小为进制读取每个正整数下标，输出该项的精确差值。",
+      "credit": "Wieb Bosma、René Bruin、Robbert Fokkink、Jonathan Grube、Anniek Reuijl 和 Thian Tromp 提出这一猜想。Clark Kimberling 和 Peter J. C. Moses 描述了反斐波那契情形的最小未使用值构造，Thomas Zaslavsky 给出了该情形的公式。Robbert Fokkink 和 Gandhar Joshi 证明了全部不加权情形。Trureturing 形式化了正整数系数的推广。",
+      "motivation": "逐组求和得到的数列有线性趋势。猜想问，对每一种分组大小，有限自动机能否从每个正整数下标算出该项相对线性趋势的精确有符号差值。",
+      "statement": "对每个整数 $k\\ge 2$，按以下步骤从正整数构造反纳契序列。第 $n$ 轮按递增顺序选出尚未使用的最小的 $k$ 个正整数，将这些整数及其和都标为已用，并将该和记为 $X_n$。若 $Y=(Y_j)_{j\\ge 1}$ 依次列出选出的整数，则 $X$ 与 $Y$ 是互补的递增序列，且\n$$\nX_n=\\sum_{j=1}^{k}Y_{k(n-1)+j}\\qquad(n\\ge 1).\n$$\n牧师猜想断言，对每个这样的 $k$，整数序列\n$$\n\\bigl(X_n-(k^2+1)n\\bigr)_{n\\ge 1}\n$$\n都是 $k$-自动序列。",
+      "title": "反纳契序列的牧师猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-035126-8B91-ClergymansConjectureForAntiNacciSequences",
+  "review_scope": {
+    "boundary_cases": "The first round uses the first block of positive integers and the smallest permitted size is two. Zero entries are auxiliary and the output equation is restricted to positive indices.",
+    "correspondence": {
+      "conclusion": "One deterministic finite automaton with integer outputs, using the block size as its base, gives every signed discrepancy from the linear term whose slope is one more than the square of the block size.",
+      "correspondence": "Changing a positive round number to its predecessor yields the Lean block indices. Complementarity and strict increase enforce the greedy construction, and the automaton reads the same standard digits.",
+      "definitions": "The group sum sequence and the increasing sequence of unused summands are complementary. The groups consist of successive entries of the missing number sequence.",
+      "hypotheses": "The block size is any integer of at least two and sequence indices are positive. The Lean target extends the functions to zero with auxiliary zeros.",
+      "reviewer": "site-review-nvmVDB3FgBk024ebLG2LkimLveBeDQO25JygoySE1Ik",
+      "scope": "The scope is the independently posed unweighted conjecture of Bosma and coauthors. It covers every block size with a unit coefficient at every position.",
+      "source_statement": "Conjecture Thirteen at the end of Section Four in the 2025 journal article asserts automaticity of the signed discrepancy for the anti-nacci sequence at every block size."
+    },
+    "dependencies": "The target imports Mathlib for finite sums, digits and deterministic automata. The pinned Trureturing declaration supplies the later solution by specializing the positive coefficients to one.",
+    "domains": "The size and positive indices are natural in Lean. The source entries are positive and the discrepancy is an integer, allowing negative values.",
+    "nonvacuity": "There are always sufficiently many unused positive integers to form the next block. The partition and block equations specify a unique pair, and the automaton must satisfy the output equation on every positive index.",
+    "preparer": "site-publication-d74dd6a338717fd1264d521c2270d7a05007ae11",
+    "reviewer": "site-review-nvmVDB3FgBk024ebLG2LkimLveBeDQO25JygoySE1Ik",
+    "source_sha256": "c0f67de944ae0d72c73fe2b95018720c5e902237277107a43ecc7bf1914f9fa3",
+    "target_digest": "616bb6826967b625fa44127e7dcfb0eb72cafffce1d5b81c510aae382553b976"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Wieb Bosma",
+      "René Bruin",
+      "Robbert Fokkink",
+      "Jonathan Grube",
+      "Anniek Reuijl",
+      "Thian Tromp"
+    ],
+    "locator": "Section Four, Conjecture Thirteen, printed page sixteen, immediately after Figure Seven.",
+    "path": "README.md",
+    "prior_credit": "Bosma and coauthors state the conjecture for block sums. They credit Kimberling and Moses for the least-excluded construction in the Fibonacci case and Zaslavsky for the anti-Fibonacci formulas. Fokkink and Joshi formulate the positive-coefficient version. The Trureturing proof of that version specializes to this question by setting every coefficient to one.",
+    "revision": "d74dd6a338717fd1264d521c2270d7a05007ae11",
+    "sha256": "c0f67de944ae0d72c73fe2b95018720c5e902237277107a43ecc7bf1914f9fa3"
+  },
+  "source_digest": "c0f67de944ae0d72c73fe2b95018720c5e902237277107a43ecc7bf1914f9fa3",
+  "sources": {
+    "README.md": {
+      "sha256": "c0f67de944ae0d72c73fe2b95018720c5e902237277107a43ecc7bf1914f9fa3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  ∀ (k : ℕ) (hk : 1 < k),\n    let source (X Y : ℕ → ℕ) : Prop :=\n      X 0 = 0 ∧\n      Y 0 = 0 ∧\n      StrictMono X ∧\n      StrictMono Y ∧\n      (∀ x : ℕ, 0 < x →\n        ((∃ n : ℕ, 0 < n ∧ X n = x) ↔ ¬ ∃ m : ℕ, 0 < m ∧ Y m = x)) ∧\n      (∀ n : ℕ, X (n + 1) = ∑ j : Fin k, Y (k * n + j.val + 1))\n    ∃ X Y : ℕ → ℕ, source X Y ∧\n      (∀ U V : ℕ → ℕ, source U V → U = X ∧ V = Y) ∧\n      ∃ Q : Type, ∃ _ : Fintype Q, ∃ machine : DFA (Fin k) Q, ∃ output : Q → ℤ,\n        ∀ n : ℕ, 0 < n →\n          output (machine.eval ((Nat.digits k n).reverse.map fun d =>\n            ⟨d % k, Nat.mod_lt d (lt_trans Nat.zero_lt_one hk)⟩)) =\n            (X n : ℤ) - ((k * k + 1 : ℕ) : ℤ) * (n : ℤ)\n",
+    "state": "preparing",
+    "target_digest": "616bb6826967b625fa44127e7dcfb0eb72cafffce1d5b81c510aae382553b976"
+  },
+  "target_id": "proposition"
+}
