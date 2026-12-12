@@ -9,5 +9,38 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-035126-8B91-ClergymansConjectureForAntiNacciSequences",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $k\\ge 2$, construct the anti-nacci sequence by the following procedure on the positive integers. In round $n$, choose the $k$ smallest positive integers still unused, in increasing order. Mark the chosen integers and their sum as used, and let $X_n$ be that sum. If $Y=(Y_j)_{j\\ge 1}$ lists the chosen integers in order, then $X$ and $Y$ are complementary increasing sequences, and\n$$\nX_n=\\sum_{j=1}^{k}Y_{k(n-1)+j}\\qquad(n\\ge 1).\n$$\nThe Clergyman’s Conjecture asserts that the integer sequence\n$$\n\\bigl(X_n-(k^2+1)n\\bigr)_{n\\ge 1}\n$$\nis $k$-automatic for every such $k$.",
+          "title": "The Clergyman’s Conjecture for anti-nacci sequences",
+          "value": "For each block size, a finite automaton can compute the exact integer deviation of every block sum from its linear trend."
+        },
+        "zh": {
+          "statement": "对每个整数 $k\\ge 2$，按以下步骤从正整数构造反纳契序列。第 $n$ 轮按递增顺序选出尚未使用的最小的 $k$ 个正整数，将这些整数及其和都标为已用，并将该和记为 $X_n$。若 $Y=(Y_j)_{j\\ge 1}$ 依次列出选出的整数，则 $X$ 与 $Y$ 是互补的递增序列，且\n$$\nX_n=\\sum_{j=1}^{k}Y_{k(n-1)+j}\\qquad(n\\ge 1).\n$$\n牧师猜想断言，对每个这样的 $k$，整数序列\n$$\n\\bigl(X_n-(k^2+1)n\\bigr)_{n\\ge 1}\n$$\n都是 $k$-自动序列。",
+          "title": "反纳契序列的牧师猜想",
+          "value": "对每种分组大小，有限自动机都能算出每个分组和相对线性趋势的精确整数差值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Wieb Bosma",
+          "René Bruin",
+          "Robbert Fokkink",
+          "Jonathan Grube",
+          "Anniek Reuijl",
+          "Thian Tromp"
+        ],
+        "locator": "Section Four, Conjecture Thirteen, printed page sixteen, immediately after Figure Seven.",
+        "path": "README.md",
+        "prior_credit": "Bosma and coauthors state the conjecture for block sums. They credit Kimberling and Moses for the least-excluded construction in the Fibonacci case and Zaslavsky for the anti-Fibonacci formulas. Fokkink and Joshi formulate the positive-coefficient version. The Trureturing proof of that version specializes to this question by setting every coefficient to one.",
+        "revision": "d74dd6a338717fd1264d521c2270d7a05007ae11",
+        "sha256": "c0f67de944ae0d72c73fe2b95018720c5e902237277107a43ecc7bf1914f9fa3"
+      },
+      "state": "preparing",
+      "target_digest": "616bb6826967b625fa44127e7dcfb0eb72cafffce1d5b81c510aae382553b976"
+    }
+  }
 }
