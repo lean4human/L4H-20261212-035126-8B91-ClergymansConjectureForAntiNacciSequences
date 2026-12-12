@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Two is the smallest allowed size and yields the anti-Fibonacci case. A single entry would coincide with its own sum and could not give the required complementary sequences.",
+      "clause": "block-size",
+      "conclusion": "The same automaticity assertion applies to every eligible block size, with the digit base equal to that size.",
+      "definitions": "The parameter counts the number of entries in each block of the increasing list of missing positive integers.",
+      "dependencies": "The opening of Section Four gives the first case, and the definition immediately before Conjecture Thirteen replaces the block length by the general size.",
+      "hypotheses": "An integer of at least two is naturally represented by a natural number strictly greater than one. There are no further restrictions on the block size.",
+      "nonvacuity": "The first block consists of the first positive integers up to the chosen size. At size two it consists of one and two and has sum three, so the lower endpoint is represented.",
+      "quantifiers": "The outer universal quantifier covers each natural block size of at least two. The sequences and automaton are chosen after fixing that size.",
+      "scope_and_credit": "The six journal authors state the uniform conjecture in their Section Four. Kimberling and Moses supply the earlier least excluded value description in the Fibonacci case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At round one the Lean offset is zero and the list indices go from one through the block size. The last position of each block precedes the first of the next.",
+      "clause": "greedy-block-recurrence",
+      "conclusion": "The equality assigns the sum of the corresponding block to the round. With complementary ranges, the selected entries are the least available ones since the current and later sums exceed the current block.",
+      "definitions": "The entries are consecutive in the increasing list of missing positive integers. Each occurrence has coefficient one and their ordinary sum supplies the anti-nacci entry.",
+      "dependencies": "Section Four starts with deletion of successive block sums, then gives the least excluded construction on pages twelve and thirteen and the general block definition on page sixteen.",
+      "hypotheses": "Strict increase and the complementary ranges constrain the recurrence. The sum is greater than the block maximum because each entry is positive and there are at least two.",
+      "nonvacuity": "At each round only finitely many positive integers have been used. There are enough unused entries to form a new block, and its sum exceeds both the current block and all earlier sums.",
+      "quantifiers": "Lean quantifies over every natural round offset. Adding one turns that offset into the positive round number, and the finite index runs over every position of its block.",
+      "scope_and_credit": "Kimberling and Moses receive credit for the earlier least excluded construction. The fixed journal states the conjecture for all block sizes with these unweighted sums.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is outside the partition and neither zero entry is counted in its sequence range for this condition. Positive values start at one.",
+      "clause": "complementary-positive-ranges",
+      "conclusion": "The biconditional gives both coverage and disjointness of the positive integers, which is the complementary pair in the journal construction.",
+      "definitions": "The biconditional says that a positive value occurs in the sum sequence exactly when it is absent from the missing number sequence. Each range is enumerated in strict order.",
+      "dependencies": "The journal checks coverage and disjointness explicitly for the Fibonacci example on page twelve and uses the same complement convention in its general definition on page sixteen.",
+      "hypotheses": "The sequences take natural values, start at the auxiliary zero, and are strictly increasing. Every value at a positive index is therefore positive.",
+      "nonvacuity": "Greedy rounds use distinct entries and distinct sums. A positive integer left unused forever would bound the strictly increasing least available values, which is impossible.",
+      "quantifiers": "The range condition quantifies over each positive integer. Membership in either range requires a witness at a positive index of the corresponding sequence.",
+      "scope_and_credit": "The complementary pair is part of the definition used by Bosma and coauthors. The later written proof uses the same pair when all coefficients are one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The common zero entries extend the original positive indexing. Strict increase then agrees with the original order at every positive index.",
+      "clause": "existence-and-uniqueness",
+      "conclusion": "The existence and uniqueness clauses identify the two sequences of the greedy construction as the pair used in the automaticity assertion.",
+      "definitions": "The equality of sequence pairs is pointwise equality as functions. The source predicate combines the common zero convention, monotonicity, complementarity, and the recurrence.",
+      "dependencies": "The greedy definition appears in Section Four of the journal. Lemma Three of the later paper makes existence and uniqueness explicit for the weighted definition.",
+      "hypotheses": "The pair is fixed by observing that every new block is the first available part of the increasing complement and that every block determines its sum.",
+      "nonvacuity": "Greedy selection produces a pair at every size. Its increasing blocks and sums exhaust the positive integers, and the next round of any admissible pair is determined by the earlier rounds.",
+      "quantifiers": "For each permitted block size the target asks for a pair satisfying the source predicate. It also quantifies over every pair satisfying that same predicate.",
+      "scope_and_credit": "The uniqueness statement records the mathematical object of the original conjecture. It follows from the sequence definition for every permitted size.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The input at index one is the single digit one for every allowed base. The conjectured output sequence starts at positive indices, so the empty word at zero carries no required output.",
+      "clause": "digit-automaton",
+      "conclusion": "The machine output is the label of the state reached after reading the index. Its integer labels have finite image because the state space is finite.",
+      "definitions": "The machine evaluates the standard digits in most significant first order. Reversing the digit list gives this order and each digit represents the same value in the finite alphabet.",
+      "dependencies": "The journal calls for automaticity in the block size base. Page five of the later paper defines output automata, and page eleven discusses reversal from least to most significant order for these sequences.",
+      "hypotheses": "The block size exceeds one, so standard digits are below the base. Reduction modulo the base preserves each digit and packages it as an element of the finite alphabet.",
+      "nonvacuity": "The DFA type includes an initial state and deterministic transitions. The output equation constrains the machine on the standard digit word of every positive integer.",
+      "quantifiers": "For each block size there is one finite state space, one deterministic machine, and one output map that work together for all positive indices.",
+      "scope_and_credit": "This is the finite automaton with output interpretation of the journal conjecture. Theorem Eight of Fokkink and Joshi gives a corresponding uniform substitution.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At size two and index one the sum is three and the linear term is five, giving negative two. Lean integer subtraction preserves this first value.",
+      "clause": "integer-discrepancy",
+      "conclusion": "The machine computes the exact signed integer discrepancy in the base of the block size, as required by the direction of the original conjecture.",
+      "definitions": "The integer discrepancy is the block sum minus the product of the index and the slope. The slope is one more than the square of the block size.",
+      "dependencies": "The signed expression is stated directly in Conjecture Thirteen. Theorem Twelve of Fokkink and Joshi gives the same expression when every coefficient is one.",
+      "hypotheses": "The values and slope are cast into the integers before subtraction. This preserves the sign of the discrepancy at all indices.",
+      "nonvacuity": "The same machine is required to output the term at each positive index, so the definition accounts for actual discrepancy values even when they are negative.",
+      "quantifiers": "The output identity is required at every positive index for every block size of at least two, using the uniquely specified sum sequence for that size.",
+      "scope_and_credit": "Bosma and coauthors posed the unweighted conjecture. Fokkink and Joshi gave the written proof, and Trureturing formalized the positive coefficient generalization.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0c502f6b5bfc91c165121e7288e281fed150cef5a2855f5012eed3b0bf7287e8",
+  "repository": "lean4human/L4H-20261212-035126-8B91-ClergymansConjectureForAntiNacciSequences",
+  "reviewer_operation": "site-review-nvmVDB3FgBk024ebLG2LkimLveBeDQO25JygoySE1Ik",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The journal gives the successive deletion and least excluded constructions in Section Four and states the general block definition immediately before Conjecture Thirteen. The frozen manuscript preserves that definition, the universal range of sizes beginning at two, and the signed discrepancy at every positive index. The source predicate specifies the unique pair by strict increase, complementarity and the block sum recurrence. The automaton reads in the base of the block size and outputs the integer difference with slope one more than the square of the block size. The six clause anchors cover the definition, domains and complete conjecture.",
+  "source_digest": "c0f67de944ae0d72c73fe2b95018720c5e902237277107a43ecc7bf1914f9fa3",
+  "target_id": "proposition"
+}
